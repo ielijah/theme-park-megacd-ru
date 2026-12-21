@@ -13,12 +13,21 @@ $patchHash = '8925959AC192A28D07DE1A8443019EE4732D53CD9EDB9349FACB898F87E8F7D7'
 $targetHash = 'E1C49613FA285F9A4C909B31B25C9A97CE4E8F5B0CC9C6FC0D2AEFFC0CB497A4'
 $patchPath = Join-Path $PSScriptRoot 'ThemePark-RU-Plus-1.1.bps'
 
-function Get-DataHash([byte[]] $Data) {
+function Get-DataHash($Data) {
     $sha = [Security.Cryptography.SHA256]::Create()
     try {
         return [BitConverter]::ToString($sha.ComputeHash($Data)).Replace('-', '')
     } finally {
         $sha.Dispose()
+    }
+}
+
+function Get-TrackHash([string] $File) {
+    $stream = [IO.File]::OpenRead($File)
+    try {
+        return Get-DataHash $stream
+    } finally {
+        $stream.Dispose()
     }
 }
 
@@ -133,14 +142,14 @@ try {
     $null = New-Item -ItemType Directory -Path $output
     $first = Join-Path $output $names[0]
     [IO.File]::WriteAllBytes($first, $data)
-    if ((Get-FileHash -LiteralPath $first -Algorithm SHA256).Hash -ne $targetHash) {
+    if ((Get-TrackHash $first) -ne $targetHash) {
         throw 'Ошибка проверки записанной дорожки 01.'
     }
     Write-Host 'Копирую и проверяю 24 звуковые дорожки...'
     for ($i = 1; $i -lt 25; $i++) {
         $dest = Join-Path $output $names[$i]
         [IO.File]::Copy($paths[$i], $dest, $false)
-        if ((Get-FileHash -LiteralPath $dest).Hash -ne (Get-FileHash -LiteralPath $paths[$i]).Hash) {
+        if ((Get-TrackHash $dest) -ne (Get-TrackHash $paths[$i])) {
             throw "Ошибка копирования — $dest"
         }
     }
