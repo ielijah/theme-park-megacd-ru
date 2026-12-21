@@ -1,0 +1,11 @@
+# Only files for the patch distribution belong here.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Install.cmd
+!/Install.ps1
+!/ThemePark-RU-Plus-1.1.bps
+!/screens/
+!/screens/menu.png
+!/screens/shop.png
