@@ -7,11 +7,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$game = 'Theme Park (Mega-CD RU Plus 1.1)'
+$game = 'Theme Park (Mega-CD RU Plus 1.5)'
 $sourceHash = 'EEC7DE279356B1080673B0E4912359BBF3E85B7070ED1AD9DD38BE576FF7F613'
-$patchHash = '8925959AC192A28D07DE1A8443019EE4732D53CD9EDB9349FACB898F87E8F7D7'
-$targetHash = 'E1C49613FA285F9A4C909B31B25C9A97CE4E8F5B0CC9C6FC0D2AEFFC0CB497A4'
-$patchPath = Join-Path $PSScriptRoot 'ThemePark-RU-Plus-1.1.bps'
+$patchHash = '257D75D0131F335EB8254181E2B2BFEB51E1C983B1002C1EB942DD8887F732F4'
+$targetHash = 'A6FE687CBA386800D3DFEEBEBCEF61B1295D0B9D3375D52872EB790531A1BD4D'
+$patchPath = Join-Path $PSScriptRoot 'ThemePark-RU-Plus-1.5.bps'
 
 function Get-DataHash($Data) {
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -71,7 +71,7 @@ function Invoke-ThemeParkPatch([byte[]] $Track, [byte[]] $Patch) {
         $offset += $count
     }
     if ($cursor -ne $end -or $offset -ne $Track.Length -or (Get-DataHash $Track) -ne $targetHash) {
-        throw 'Результат не совпал с версией 1.1. Запись отменена.'
+        throw 'Результат не совпал с версией 1.5. Запись отменена.'
     }
 }
 
